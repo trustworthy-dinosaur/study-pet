@@ -4,12 +4,11 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
 import javax.swing.*;
+import javax.swing.event.CellEditorListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
-import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableCellEditor;
 import javax.swing.table.TableCellRenderer;
-import mascota.Item.Beneficio;
-import ventanaPrincipal.JButtonRound;
 import ventanaPrincipal.JPanelRound;
 import ventanaPrincipal.Ventana;
 
@@ -266,17 +265,11 @@ public class VentanaMascota extends JFrame {
 			public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus,
 					int row, int column) {
 				JLabel result = new JLabel(value.toString(), JLabel.CENTER);
-				JPanel pResult = new JPanel(new GridBagLayout());
-				JButton btnResult = new JButton("+");
-					pResult.add(btnResult);
-					pResult.setBackground(new Color(232, 224, 216));
-					btnResult.setBackground(new Color(111, 93, 79));
-					btnResult.setForeground(new Color(232, 224, 216));
-					if (hasFocus && column ==4 ) {
-						Item it = (Item) value;
-						it.setAlmacen(it.getAlmacen()+1);
-					}
-					
+//				JPanel pResult = new JPanel(new GridBagLayout());
+//				JButton btnResult = new JButton("+");
+//					pResult.add(btnResult);
+//					pResult.setBackground(new Color(232, 224, 216));
+
 					
 				result.setForeground(new Color(111, 93, 79));
 				result.setFont(new Font("Segoe UI Symbol", NORMAL, 20));
@@ -284,16 +277,18 @@ public class VentanaMascota extends JFrame {
 				if (isSelected) {
 					result.setBackground(new Color(111, 93, 79));
 					result.setForeground(new Color(232, 224, 216));
-					pResult.setBackground(new Color(111, 93, 79));
-					pResult.setForeground(new Color(232, 224, 216));
-					btnResult.setBackground(new Color(232, 224, 216));
-					btnResult.setForeground(new Color(111, 93, 79));
+//					pResult.setBackground(new Color(111, 93, 79));
+//					pResult.setForeground(new Color(232, 224, 216));
+
 					result.setOpaque(true);
 				}
 				
-				return (column==4)?pResult:result;
+				return result;
 			}
 		};
 		mercadillo.setDefaultRenderer(Object.class, tcr);
+		mercadillo.getColumnModel().getColumn(4).setCellEditor(new BotonEditor());
+
+
 	}
 }
