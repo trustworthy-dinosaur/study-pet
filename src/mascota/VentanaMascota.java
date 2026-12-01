@@ -24,7 +24,7 @@ public class VentanaMascota extends JFrame {
 	MercadoModelo mercadilloModelo;
 	String fnac = "2024 - 45 - 34";
 	String nombreM = "Gary";
-	GestorBDM gestorBDM = new GestorBDM();	
+	public GestorBDM gestorBDM = new GestorBDM();	
 	
 	public VentanaMascota() {
 
@@ -235,13 +235,14 @@ public class VentanaMascota extends JFrame {
 	protected void filtrar() {
 		ArrayList<Item> items2 = new ArrayList<>();
 		String f = txtFiltro.getText().toLowerCase();
-		this.mercadilloModelo.setRowCount(0);
+
 		for (Item i : items) {
 			if (i.getNombre().toLowerCase().contains(f)) {
 				items2.add(i);
 			}
 			}
 		mercadilloModelo.setItems(items2);
+		mercadilloModelo.fireTableDataChanged();
 	}
 	
 	private void initTables() {
@@ -265,21 +266,16 @@ public class VentanaMascota extends JFrame {
 			public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus,
 					int row, int column) {
 				JLabel result = new JLabel(value.toString(), JLabel.CENTER);
-//				JPanel pResult = new JPanel(new GridBagLayout());
-//				JButton btnResult = new JButton("+");
-//					pResult.add(btnResult);
-//					pResult.setBackground(new Color(232, 224, 216));
-
-					
 				result.setForeground(new Color(111, 93, 79));
 				result.setFont(new Font("Segoe UI Symbol", NORMAL, 20));
 
+				if (column==4) {
+					result.setText("+");
+				}
+				
 				if (isSelected) {
 					result.setBackground(new Color(111, 93, 79));
 					result.setForeground(new Color(232, 224, 216));
-//					pResult.setBackground(new Color(111, 93, 79));
-//					pResult.setForeground(new Color(232, 224, 216));
-
 					result.setOpaque(true);
 				}
 				

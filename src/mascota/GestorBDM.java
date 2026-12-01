@@ -12,8 +12,6 @@ public class GestorBDM {
 	protected static final String DATABASE_FILE = "resources/db/databaseItems.db";
 	protected static final String CONNECTION_STRING = "jdbc:sqlite:" + DATABASE_FILE;
 	public void crearBBDD() {
-		//Se abre la conexión y se obtiene el Statement
-		//Al abrir la conexión, si no existía el fichero, se crea la base de datos
 		try (Connection con = DriverManager.getConnection(CONNECTION_STRING)) {
 			
 	        String sql = "CREATE TABLE IF NOT EXISTS ITEMS (\n"
@@ -83,5 +81,25 @@ public class GestorBDM {
 		}		
 		
 		return items;
+	}
+
+	public void actualizarItem(Item it) {
+		
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING)) {
+			String sqlFind = "SELECT ID FROM ITEMS WHERE NOMBRE = ?";
+			String sql = "UPDATE ITEMS SET ALMACEN = ? WHERE ID = ?;";
+			try (PreparedStatement stmt1 = con.prepareStatement(sqlFind)){
+				stmt1.setString(1, it.getNombre());
+			int id = stmt1.executeQuery().getInt("ID");
+			try (PreparedStatement stmt2 = con.prepareStatement(sql)){
+				stmt2.setInt(1, it.getAlmacen());
+				stmt2.setInt(2, id);
+				stmt2.executeUpdate();
+			}
+			}
+		} catch (Exception ex) {
+			System.err.format("\n\n* Error actualizando datos de la BBDD: %s", ex.getMessage());
+			ex.printStackTrace();						
+		}		
 	}
 }

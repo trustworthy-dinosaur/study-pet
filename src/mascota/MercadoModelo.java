@@ -2,9 +2,11 @@ package mascota;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import javax.swing.table.AbstractTableModel;
 import javax.swing.table.DefaultTableModel;
 
-public class MercadoModelo extends DefaultTableModel{
+public class MercadoModelo extends AbstractTableModel{
 
 	private static final long serialVersionUID = 1L;
 	private List<Item> items = new ArrayList<Item>();
@@ -61,6 +63,6 @@ public class MercadoModelo extends DefaultTableModel{
 	public void setItems(List<Item> items) {
 		this.items = items;
 	}
-		
+	
 }
 
