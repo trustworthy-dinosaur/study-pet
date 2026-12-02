@@ -26,6 +26,7 @@ public class VentanaMascota extends JFrame {
 	String nombreM = "Gary";
 	public GestorBDM gestorBDM = new GestorBDM();	
 	
+
 	public VentanaMascota() {
 
 		JPanel pPrincipal = new JPanel(new BorderLayout());
@@ -62,15 +63,16 @@ public class VentanaMascota extends JFrame {
 			botones.setBackground(new Color(207, 196, 186));
 			CardLayout cl = (CardLayout)(content.getLayout());
 			
+			JButton info = new JButton("Info");
+				info.setBackground(new Color(168, 154, 140));
+				info.setBorderPainted(false);
+				botones.add(info);
+				
 			JButton mercado = new JButton("Mercado");
-				mercado.setBackground(new Color(168, 154, 140));
+				mercado.setBackground(new Color(232, 224, 216));
 				mercado.setBorderPainted(false);
 				botones.add(mercado);
-				
-			JButton info = new JButton("Info");
-				info.setBackground(new Color(232, 224, 216));
-				info.setBorderPainted(false);
-				
+	
 				mercado.addActionListener(new ActionListener() {
 					
 					@Override
@@ -90,7 +92,7 @@ public class VentanaMascota extends JFrame {
 					mercado.setBackground(new Color(232, 224, 216));
 				}
 			});
-				botones.add(info);
+				
 				
 			centro.add(botones, BorderLayout.NORTH);
 
@@ -129,31 +131,35 @@ public class VentanaMascota extends JFrame {
 			tabla.add(buscador, BorderLayout.NORTH);
 			tabla.add(scroll, BorderLayout.CENTER);
 			pMercado.add(tabla, BorderLayout.CENTER);
-			content.add(pMercado, "MERCADO");
+			
 			
 		JPanel pInfo =new JPanel(new GridLayout(1, 2));
 			pInfo.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
 			pInfo.setBackground(new Color(168, 154, 140));
 			
 			JPanelRound pmStats = new JPanelRound(new GridLayout(6, 1, 5, 5));
+			pmStats.setBackground(new Color(111, 93, 79));
 			pmStats.setOpaque(false);
 			pmStats.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 			
 				JLabel pmHunger = new JLabel("Estómago");
 					pmStats.add(pmHunger);
 				JProgressBar pmpHunger = new JProgressBar();
+					pmpHunger.setForeground(new Color(168, 154, 140));
 					pmpHunger.setValue(m.getEstomago());
 					pmStats.add(pmpHunger);
 	
 				JLabel pmHappiness = new JLabel("Felicidad");
 					pmStats.add(pmHappiness);
 				JProgressBar pmpHappiness = new JProgressBar();
+					pmpHappiness.setForeground(new Color(168, 154, 140));
 					pmpHappiness.setValue(m.getFelicidad());
 					pmStats.add(pmpHappiness);
 					
 				JLabel pmEnergy = new JLabel("Energía");
 					pmStats.add(pmEnergy);
 				JProgressBar pmpEnergy = new JProgressBar();
+					pmpEnergy.setForeground(new Color(168, 154, 140));
 					pmpEnergy.setValue(m.getEnergia());
 					pmStats.add(pmpEnergy);
 		
@@ -175,6 +181,7 @@ public class VentanaMascota extends JFrame {
 			pInfo.add(datos);
 				
 			content.add(pInfo, "INFO");
+			content.add(pMercado, "MERCADO");
 
 
 		prado.setPreferredSize(new Dimension(250, 150));
