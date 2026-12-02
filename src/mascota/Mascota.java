@@ -1,5 +1,7 @@
 package mascota;
 
+import java.time.LocalDate;
+
 import javax.swing.ImageIcon;
 
 public class Mascota {
@@ -7,7 +9,16 @@ public class Mascota {
 	int estomago = 10;
 	int felicidad = 40;
 	int energia = 90;
+	LocalDate cumple = LocalDate.of(2026, 12, 2);
 	
+	public LocalDate getCumple() {
+		return cumple;
+	}
+
+	public void setCumple(LocalDate cumple) {
+		this.cumple = cumple;
+	}
+
 	public ImageIcon getImagen() {
 		return imagen;
 	}

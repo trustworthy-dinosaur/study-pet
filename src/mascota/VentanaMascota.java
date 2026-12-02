@@ -2,6 +2,7 @@ package mascota;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.time.LocalDate;
 import java.util.*;
 import javax.swing.*;
 import javax.swing.event.CellEditorListener;
@@ -22,7 +23,6 @@ public class VentanaMascota extends JFrame {
 	Image imagen = m.getImagen().getImage().getScaledInstance(100, 100,Image.SCALE_SMOOTH);
 	static ArrayList<Item> items = new ArrayList<>();
 	MercadoModelo mercadilloModelo;
-	String fnac = "2024 - 45 - 34";
 	String nombreM = "Gary";
 	public GestorBDM gestorBDM = new GestorBDM();	
 	
@@ -177,18 +177,25 @@ public class VentanaMascota extends JFrame {
 		
 			pInfo.add(pmStats);
 		
-			JPanel datos = new JPanel(new GridLayout(3,1));
+			JPanel datos = new JPanel(new BorderLayout());
 				datos.setOpaque(false);
-				datos.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+				datos.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
 			
-				JLabel nom = new JLabel("Información sobre " + nombreM);
-				datos.add(nom);
+				JLabel titulito = new JLabel("Información sobre " + nombreM, JLabel.CENTER);
+				datos.add(titulito, BorderLayout.NORTH);
 			
-				JLabel nac = new JLabel("FECHA DE NACIMIENTO : " + fnac);
-				datos.add(nac);
+				JPanel cositasM = new JPanel(new GridLayout(3, 1));
+				cositasM.setOpaque(false);
+				datos.add(cositasM, BorderLayout.CENTER);
+				JLabel nac = new JLabel("CUMPLEAÑOS : " +m.getCumple().getDayOfMonth()+" DE " +m.getCumple().getMonth());
+				cositasM.add(nac);
+				JLabel edad = new JLabel("EDAD : " + (m.getCumple().getMonthValue()-LocalDate.now().getMonthValue()) + " MESES");
+				cositasM.add(edad);
+				JLabel mas = new JLabel(nombreM+" ES UN/A CHIC@ BIEN CUIDAD@");
+				cositasM.add(mas);
 				
-				JLabel mass = new JLabel("Y NO SE QUE MASS");
-				datos.add(mass);
+//				JLabel mass = new JLabel("Y NO SE QUE MASS");
+//				datos.add(mass);
 				
 			pInfo.add(datos);
 				
@@ -197,7 +204,7 @@ public class VentanaMascota extends JFrame {
 
 
 		prado.setPreferredSize(new Dimension(250, 150));
-		prado.setBorder(BorderFactory.createMatteBorder(5, 0, 0, 0, new Color(168, 154, 140)));
+		prado.setBorder(BorderFactory.createMatteBorder(5, 0, 0, 0, new Color(111, 93, 79)));
 		prado.setBackground(new Color(210, 227, 209));
 		for (int i = 0; i<9*2;i++) {
 			if (i%2!=0) {

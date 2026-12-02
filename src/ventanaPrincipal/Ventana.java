@@ -14,6 +14,7 @@ import java.awt.event.MouseEvent;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.Calendar;
 import javax.swing.BorderFactory;
@@ -34,6 +35,7 @@ import notas.VentanaNotas;
 public class Ventana extends JFrame{
 	public static Ventana ventana;
 	public static Mascota m = new Mascota();
+	public static LocalDate nacimientoM = LocalDate.of(2026, 12, 2);
 	private JLabel lFechaHora;
 	
 
