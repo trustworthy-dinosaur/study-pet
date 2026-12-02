@@ -126,7 +126,7 @@ public class VentanaStats extends JFrame {
 	    tramosDomingo.add(new CeldaHora("08:00 - 23:59", "Descanso Total", 0));
 	    listaDias.add(new Dia("Domingo", tramosDomingo));
 
-		//Hasta aquí
+		//Hasta aquí el uso de IA
 		
 	    
 	    

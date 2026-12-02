@@ -178,11 +178,49 @@ public class Ventana extends JFrame{
 				gbc.weighty = 0.7;
 				pMascotPomod.add(pMascot, gbc);
 			
+				
+				
 			JPanelRound pTimer = new JPanelRound();
+				pTimer.setLayout(new BorderLayout());
+				JLabel pomlabel = new JLabel("               Sesión de Estudio");
+				pomlabel.setFont(new Font("Bell MT", Font.PLAIN, 20));
+				pTimer.add(pomlabel, BorderLayout.CENTER);
 				pTimer.setBackground(new Color(223, 147, 157));
+				
+
+				JLabel eTimer = new JLabel("⛶", JLabel.RIGHT);
+				eTimer.setBorder(BorderFactory.createEmptyBorder(3, 3, 3, 10));
+				eTimer.setFont(new Font(getName(), Font.BOLD, 20));
+				eTimer.setForeground(pTimer.getBackground().darker());
+				eTimer.addMouseListener(new MouseAdapter() {
+					@Override
+					public void mouseClicked(MouseEvent e) {
+						super.mouseClicked(e);
+					//	new Ventana_pomo();
+						dispose();
+					}
+					
+					@Override
+					public void mouseEntered(MouseEvent e) {
+						super.mouseEntered(e);
+						eTimer.setForeground(Color.BLACK);;
+					}
+					
+					@Override
+					public void mouseExited(MouseEvent e) {
+						super.mouseExited(e);
+						eTimer.setForeground(eTimer.getBackground().darker());
+					}
+				});
+				
+				pTimer.add(eTimer, BorderLayout.NORTH);
+				
+				
 				gbc.gridy = 1;
 				gbc.weighty = 0.3;
 				pMascotPomod.add(pTimer, gbc);
+	
+				
 				
 		//Para no alterar tamaños
 			pMascot.setPreferredSize(new Dimension(0, 0));
@@ -332,7 +370,8 @@ public class Ventana extends JFrame{
 			JPanel flowstat = new JPanel(new FlowLayout(FlowLayout.RIGHT));
 			flowstat.setOpaque(false);
 			
-			JLabel estadistica = new JLabel("Estadísticas                         ", JLabel.CENTER);
+			JLabel estadistica = new JLabel("Estadísticas           ", JLabel.CENTER);
+			estadistica.setFont(new Font("Bell MT", Font.PLAIN, 22));
 			estadistica.setForeground(Color.BLACK);
 			pStats.add(estadistica, BorderLayout.NORTH);
 			
