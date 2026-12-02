@@ -143,22 +143,34 @@ public class VentanaMascota extends JFrame {
 			pmStats.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 			
 				JLabel pmHunger = new JLabel("Estómago");
+					pmHunger.setFont(new Font("Bell MT", Font.BOLD, 25));
+					pmHunger.setForeground(Color.WHITE);
 					pmStats.add(pmHunger);
 				JProgressBar pmpHunger = new JProgressBar();
+					pmpHunger.setBorderPainted(false);
+					pmpHunger.setBorder(null);
 					pmpHunger.setForeground(new Color(168, 154, 140));
 					pmpHunger.setValue(m.getEstomago());
 					pmStats.add(pmpHunger);
 	
 				JLabel pmHappiness = new JLabel("Felicidad");
+					pmHappiness.setFont(new Font("Bell MT", Font.BOLD, 25));
+					pmHappiness.setForeground(Color.WHITE);
 					pmStats.add(pmHappiness);
 				JProgressBar pmpHappiness = new JProgressBar();
+					pmpHappiness.setBorderPainted(false);
+					pmpHappiness.setBorder(null);
 					pmpHappiness.setForeground(new Color(168, 154, 140));
 					pmpHappiness.setValue(m.getFelicidad());
 					pmStats.add(pmpHappiness);
 					
 				JLabel pmEnergy = new JLabel("Energía");
+					pmEnergy.setFont(new Font("Bell MT", Font.BOLD, 25));
+					pmEnergy.setForeground(Color.WHITE);
 					pmStats.add(pmEnergy);
 				JProgressBar pmpEnergy = new JProgressBar();
+					pmpEnergy.setBorderPainted(false);
+					pmpEnergy.setBorder(null);
 					pmpEnergy.setForeground(new Color(168, 154, 140));
 					pmpEnergy.setValue(m.getEnergia());
 					pmStats.add(pmpEnergy);

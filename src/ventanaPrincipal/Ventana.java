@@ -135,22 +135,37 @@ public class Ventana extends JFrame{
 						pmStats.setOpaque(false);
 						
 						JLabel pmHunger = new JLabel("Estómago");
-							pmStats.add(pmHunger);
-						JProgressBar pmpHunger = new JProgressBar();
-							pmpHunger.setValue(m.getEstomago());
-							pmStats.add(pmpHunger);
-
-						JLabel pmHappiness = new JLabel("Felicidad");
-							pmStats.add(pmHappiness);
-						JProgressBar pmpHappiness = new JProgressBar();
-							pmpHappiness.setValue(m.getFelicidad());
-							pmStats.add(pmpHappiness);
-							
-						JLabel pmEnergy = new JLabel("Energía");
-							pmStats.add(pmEnergy);
-						JProgressBar pmpEnergy = new JProgressBar();
-							pmpEnergy.setValue(m.getEnergia());
-							pmStats.add(pmpEnergy);
+						pmHunger.setFont(new Font("Bell MT", Font.BOLD, 20));
+						pmHunger.setForeground(Color.WHITE);
+						pmStats.add(pmHunger);
+					JProgressBar pmpHunger = new JProgressBar();
+						pmpHunger.setBorderPainted(false);
+						pmpHunger.setBorder(null);
+						pmpHunger.setForeground(new Color(168, 154, 140));
+						pmpHunger.setValue(m.getEstomago());
+						pmStats.add(pmpHunger);
+		
+					JLabel pmHappiness = new JLabel("Felicidad");
+						pmHappiness.setFont(new Font("Bell MT", Font.BOLD, 20));
+						pmHappiness.setForeground(Color.WHITE);
+						pmStats.add(pmHappiness);
+					JProgressBar pmpHappiness = new JProgressBar();
+						pmpHappiness.setBorderPainted(false);
+						pmpHappiness.setBorder(null);
+						pmpHappiness.setForeground(new Color(168, 154, 140));
+						pmpHappiness.setValue(m.getFelicidad());
+						pmStats.add(pmpHappiness);
+						
+					JLabel pmEnergy = new JLabel("Energía");
+						pmEnergy.setFont(new Font("Bell MT", Font.BOLD, 20));
+						pmEnergy.setForeground(Color.WHITE);
+						pmStats.add(pmEnergy);
+					JProgressBar pmpEnergy = new JProgressBar();
+						pmpEnergy.setBorderPainted(false);
+						pmpEnergy.setBorder(null);
+						pmpEnergy.setForeground(new Color(168, 154, 140));
+						pmpEnergy.setValue(m.getEnergia());
+						pmStats.add(pmpEnergy);
 					
 					JPanel pmGeneral = new JPanel(new BorderLayout());
 						pmGeneral.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
