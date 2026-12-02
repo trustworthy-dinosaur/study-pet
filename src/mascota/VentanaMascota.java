@@ -137,7 +137,7 @@ public class VentanaMascota extends JFrame {
 			pInfo.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
 			pInfo.setBackground(new Color(168, 154, 140));
 			
-			JPanelRound pmStats = new JPanelRound(new GridLayout(6, 1, 5, 5));
+			JPanelRound pmStats = new JPanelRound(new GridLayout(6, 1, 2, 1));
 			pmStats.setBackground(new Color(111, 93, 79));
 			pmStats.setOpaque(false);
 			pmStats.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));

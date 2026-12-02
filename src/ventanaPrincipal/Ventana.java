@@ -380,6 +380,7 @@ public class Ventana extends JFrame{
 				public void mouseClicked(MouseEvent e) {
 					super.mouseClicked(e);
 					new VentanaStats();
+					dispose();
 				}
 				
 				@Override
