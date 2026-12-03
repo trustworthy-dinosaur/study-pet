@@ -31,6 +31,7 @@ import mascota.Mascota;
 import mascota.VentanaMascota;
 import stats.VentanaStats;
 import notas.VentanaNotas;
+import pomodoro.Ventanapomo;
 
 public class Ventana extends JFrame{
 	public static Ventana ventana;
@@ -197,6 +198,9 @@ public class Ventana extends JFrame{
 			
 				
 				
+				
+				
+				
 			JPanelRound pTimer = new JPanelRound();
 				pTimer.setLayout(new BorderLayout());
 				JLabel pomlabel = new JLabel("               Sesión de Estudio");
@@ -213,7 +217,7 @@ public class Ventana extends JFrame{
 					@Override
 					public void mouseClicked(MouseEvent e) {
 						super.mouseClicked(e);
-					//	new Ventana_pomo();
+						new Ventanapomo();
 						dispose();
 					}
 					
