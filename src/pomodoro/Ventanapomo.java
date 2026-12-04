@@ -59,19 +59,48 @@ public class Ventanapomo extends JFrame{
 		//Norte
 		
 		
-		JLabel noeditable = new JLabel();
-		
 		
 		JComboBox<String> asignaturas = new JComboBox<>();
-		String pordefecto = "Elegir asginatura";
+		String pordefecto = "Elige o añade asignaturas";
 		asignaturas.addItem(pordefecto);
 		asignaturas.setEditable(true);
+	
 		
+		asignaturas.addActionListener(e -> {
+			String seleccionado = (String) asignaturas.getSelectedItem();
 		
+		});
 		
+		pCentral.add(asignaturas, BorderLayout.NORTH);
 		
+		//Centro
 		
+		JPanel centroborder = new JPanel(new BorderLayout());
+		pCentral.add(centroborder, BorderLayout.CENTER);
 		
+		JButton tiempoestudio = new JButton("Tiempo de Estudio");
+		JLabel tiempo = new JLabel("10:00");
+		
+		tiempoestudio.addActionListener(e ->{
+			String comparar = tiempo.getText();
+			if(comparar.equals("10:00")) {
+				tiempo.setText("25:00");
+			}else if(comparar.equals("25:00")) {
+				tiempo.setText("40:00");
+				
+			}else if(comparar.equals("40:00")) {
+				tiempo.setText("50:00");
+			}else{
+				tiempo.setText("10:00");
+			}
+			
+		});
+		
+		JPanel flowcentro = new JPanel(new FlowLayout());
+		centroborder.add(flowcentro, BorderLayout.NORTH);
+		flowcentro.add(tiempoestudio);
+		
+		centroborder.add(tiempo, BorderLayout.CENTER);
 		
 		
 		
