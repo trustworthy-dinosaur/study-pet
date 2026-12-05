@@ -3,7 +3,9 @@ package pomodoro;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.GridLayout;
+import java.util.ArrayList;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -26,16 +28,8 @@ public class Ventanapomo extends JFrame{
 		
 		// Sur
 		
-		JPanel sur = new JPanel(new GridLayout(1,2, 10,10));
-		
-		JPanel flow1 = new JPanel(new FlowLayout());
-		flow1.setSize(new Dimension(0,120));
-		
-		JPanel flow2 = new JPanel(new FlowLayout());
-		flow2.setSize(new Dimension(0,120));
-		
-		sur.add(flow1);
-		sur.add(flow2);
+		JPanel sur = new JPanel(new FlowLayout(FlowLayout.CENTER, 25,15));
+
 		
 		pCentral.add(sur, BorderLayout.SOUTH);
 	
@@ -51,8 +45,9 @@ public class Ventanapomo extends JFrame{
 			reiniciar.setText("Reiniciar");
 			
 		});
-		flow1.add(empezar);
-		flow2.add(reiniciar);
+		
+		sur.add(empezar);
+		sur.add(reiniciar);
 		
 		
 		
@@ -61,17 +56,27 @@ public class Ventanapomo extends JFrame{
 		
 		
 		JComboBox<String> asignaturas = new JComboBox<>();
+		asignaturas.setPreferredSize(new Dimension(0,40));
+		asignaturas.setFont(new Font("Bell MT", Font.PLAIN, 30));
+		
+	
 		String pordefecto = "Elige o añade asignaturas";
 		asignaturas.addItem(pordefecto);
 		asignaturas.setEditable(true);
 	
 		
+		ArrayList<String> añadidos = new ArrayList<>();
+		
+		
 		asignaturas.addActionListener(e -> {
 			String seleccionado = (String) asignaturas.getSelectedItem();
-		
+			asignaturas.addItem(seleccionado);
 		});
 		
 		pCentral.add(asignaturas, BorderLayout.NORTH);
+		
+		
+		
 		
 		//Centro
 		
@@ -80,6 +85,7 @@ public class Ventanapomo extends JFrame{
 		
 		JButton tiempoestudio = new JButton("Tiempo de Estudio");
 		JLabel tiempo = new JLabel("10:00");
+		tiempo.setFont(new Font("Bell MT", Font.PLAIN, 150));
 		
 		tiempoestudio.addActionListener(e ->{
 			String comparar = tiempo.getText();
@@ -96,11 +102,16 @@ public class Ventanapomo extends JFrame{
 			
 		});
 		
-		JPanel flowcentro = new JPanel(new FlowLayout());
-		centroborder.add(flowcentro, BorderLayout.NORTH);
-		flowcentro.add(tiempoestudio);
+		JPanel flownorte = new JPanel(new FlowLayout());
+		centroborder.add(flownorte, BorderLayout.NORTH);
+		flownorte.add(tiempoestudio);
 		
-		centroborder.add(tiempo, BorderLayout.CENTER);
+		JPanel flowcentro = new JPanel(new FlowLayout(FlowLayout.CENTER));
+		
+		
+		centroborder.add(flowcentro, BorderLayout.CENTER);
+		
+		flowcentro.add(tiempo);
 		
 		
 		
@@ -111,7 +122,7 @@ public class Ventanapomo extends JFrame{
 		
 		
 		this.setTitle("Pomodoro");
-		this.setSize(500, 300);
+		this.setSize(500, 340);
 		this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
 		this.setVisible(true);
 	}
