@@ -22,8 +22,14 @@ public class Ventanapomo extends JFrame{
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-
+	private BD bd = new BD();
+	
+	
+	
 	public Ventanapomo() {
+		
+		bd.crearBD();
+		
 		
 		JPanel pCentral = new JPanel(new BorderLayout());
 		this.getContentPane().add(pCentral);
@@ -123,6 +129,12 @@ public class Ventanapomo extends JFrame{
 			if(totalseg > 0) {
 				totalseg--;
 				tiempo.setText(String.format("%d:%02d", totalseg/60, totalseg % 60));
+				
+				String asignaturaactual = (String) asignaturas.getSelectedItem();
+				if(!asignaturaactual.equals(pordefecto) && !asignaturaactual.equals("") ) {
+					bd.guardardatos(asignaturaactual);
+				}
+				
 			}else {
 				temporizador.stop();
 			}

@@ -10,6 +10,14 @@ public class CeldaHora {
 		this.materia = materia;
 		this.porcentaje = porcentaje;
 	}
+	
+	public void calcularPorcentaje(int seg) {
+		this.porcentaje = (seg * 100) / 3600;
+		if(this.porcentaje > 100) {
+			this.porcentaje = 100;
+		}
+	}
+	
 	public String getHora() {
 		return hora;
 	}
