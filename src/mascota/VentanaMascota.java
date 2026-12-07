@@ -24,6 +24,7 @@ public class VentanaMascota extends JFrame {
 	static ArrayList<Item> items = new ArrayList<>();
 	MercadoModelo mercadilloModelo;
 	String nombreM = "Gary";
+	int token = 10;
 	public GestorBDM gestorBDM = new GestorBDM();	
 	
 
@@ -125,9 +126,21 @@ public class VentanaMascota extends JFrame {
 				}
 			});
 			
+			JButton recursividadM = new JButton("Cómo me lo gasto?");
+			
+			recursividadM.addActionListener(new ActionListener() {
+				
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					sugerenciaGasto();
+				}
+			});
+			
 			JPanel buscador = new JPanel(new FlowLayout());
 			buscador.setBackground(new Color(168, 154, 140));
+				buscador.add(new JLabel("10 tokens"));
 				buscador.add(txtFiltro);
+				buscador.add(recursividadM);
 			tabla.add(buscador, BorderLayout.NORTH);
 			tabla.add(scroll, BorderLayout.CENTER);
 			pMercado.add(tabla, BorderLayout.CENTER);
@@ -182,21 +195,26 @@ public class VentanaMascota extends JFrame {
 				datos.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
 			
 				JLabel titulito = new JLabel("Información sobre " + nombreM, JLabel.CENTER);
+					titulito.setFont(new Font("Bell MT", Font.BOLD, 25));
+					titulito.setForeground(Color.WHITE);
 				datos.add(titulito, BorderLayout.NORTH);
 			
 				JPanel cositasM = new JPanel(new GridLayout(3, 1));
 				cositasM.setOpaque(false);
 				datos.add(cositasM, BorderLayout.CENTER);
 				JLabel nac = new JLabel("CUMPLEAÑOS : " +m.getCumple().getDayOfMonth()+" DE " +m.getCumple().getMonth());
+					nac.setFont(new Font("Bell MT", Font.BOLD, 15));
+					nac.setForeground(Color.WHITE);
 				cositasM.add(nac);
 				JLabel edad = new JLabel("EDAD : " + (m.getCumple().getMonthValue()-LocalDate.now().getMonthValue()) + " MESES");
+					edad.setFont(new Font("Bell MT", Font.BOLD, 15));
+					edad.setForeground(Color.WHITE);
 				cositasM.add(edad);
-				JLabel mas = new JLabel(nombreM+" ES UN/A CHIC@ BIEN CUIDAD@");
+				JLabel mas = new JLabel(getFrase());
+					mas.setFont(new Font("Bell MT", Font.BOLD, 15));
+					mas.setForeground(Color.WHITE);
 				cositasM.add(mas);
-				
-//				JLabel mass = new JLabel("Y NO SE QUE MASS");
-//				datos.add(mass);
-				
+		
 			pInfo.add(datos);
 				
 			content.add(pInfo, "INFO");
@@ -224,6 +242,33 @@ public class VentanaMascota extends JFrame {
 		this.setSize(960, 600);
 		this.setDefaultCloseOperation(EXIT_ON_CLOSE);
 		this.setVisible(true);
+	}
+
+	protected void sugerenciaGasto() {
+		JPanel recursivo = new JPanel();
+		ArrayList<Item> itemes = sugerenciaItems(token);
+		for (Item i : itemes) {
+			recursivo.add(new JLabel(i.toString()));
+		}
+		int result = JOptionPane.showConfirmDialog(this, recursivo, "Nueva tarea",
+				JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+	}
+
+	protected String getFrase() {
+		int estado = m.getEnergia() + m.getEstomago() + m.getFelicidad();
+		if (estado >= 250) {
+			return nombreM+" es la mascota más feliz del mundo";
+		} else if (estado >= 180) {
+			return nombreM+" ES UN/A CHIC@ BIEN CUIDAD@";
+		} else if (estado >= 100) {
+			return nombreM+" podría estar mejor";
+		}
+		return nombreM+" quiere cambiar de dueños";
+	}
+	
+	private ArrayList<Item> sugerenciaItems(int token2) {
+		// TODO Auto-generated method stub
+		return new ArrayList<Item>();
 	}
 
 	private class Saltitos extends Thread {   
