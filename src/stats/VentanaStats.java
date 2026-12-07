@@ -3,7 +3,9 @@ package stats;
 import java.awt.BorderLayout;
 
 import javax.swing.table.DefaultTableCellRenderer; 
-import javax.swing.table.TableCellRenderer;  
+import javax.swing.table.TableCellRenderer;
+
+import pomodoro.BD;
 
 import java.awt.CardLayout;
 import java.awt.Color;
@@ -40,95 +42,9 @@ public class VentanaStats extends JFrame {
 	
 	public VentanaStats() {
 	
-		//Uso de IA
-		asignaturas.add(new Asignaturasemana("Matemáticas", new int[]{2, 2, 0, 2, 0, 4, 0}, 0, 0));
-		asignaturas.add(new Asignaturasemana("Programación", new int[]{0, 3, 3, 0, 2, 0, 0}, 0, 0));
-		asignaturas.add(new Asignaturasemana("Bases de Datos", new int[]{2, 0, 2, 2, 0, 3, 0}, 0, 0));
-		asignaturas.add(new Asignaturasemana("Telemática", new int[]{3, 0, 2, 0, 2, 0, 0}, 0, 0));
-		asignaturas.add(new Asignaturasemana("Cálculo", new int[]{0, 2, 0, 1, 0, 0, 0}, 0, 0));
-		
-		int horastotalsemanageneral = 0;
-		for(Asignaturasemana asigna: asignaturas) {
-			asigna.calcularHoraToal();
-			horastotalsemanageneral += asigna.getHoratotal();
-		}
-		
-		for(Asignaturasemana asigna: asignaturas) {
-			asigna.porcentajetotal(horastotalsemanageneral);
-		}
-		
-		// Método para inicializar los 7 días con sus tramos horarios
-	    // --- LUNES (7h totales: Mates 2h, Bases de Datos 2h, Telemática 3h) ---
-		List<CeldaHora> tramosLunes = new ArrayList<>();
-	    tramosLunes.add(new CeldaHora("08:00 - 09:00", "---", 0));
-	    tramosLunes.add(new CeldaHora("09:00 - 10:00", "Matemáticas", 100));
-	    tramosLunes.add(new CeldaHora("10:00 - 11:00", "Matemáticas", 100));
-	    tramosLunes.add(new CeldaHora("11:00 - 12:00", "Descanso", 0));
-	    tramosLunes.add(new CeldaHora("12:00 - 13:00", "Bases de Datos", 100));
-	    tramosLunes.add(new CeldaHora("13:00 - 14:00", "Bases de Datos", 100));
-	    tramosLunes.add(new CeldaHora("16:00 - 17:00", "Telemática", 100));
-	    tramosLunes.add(new CeldaHora("17:00 - 18:00", "Telemática", 100));
-	    tramosLunes.add(new CeldaHora("18:00 - 19:00", "Telemática", 100));
-	    listaDias.add(new Dia("Lunes", tramosLunes));
-
-	    // --- MARTES (7h totales: Mates 2h, Prog 3h, Cálculo 2h) ---
-	    List<CeldaHora> tramosMartes = new ArrayList<>();
-	    tramosMartes.add(new CeldaHora("08:00 - 09:00", "---", 0));
-	    tramosMartes.add(new CeldaHora("09:00 - 10:00", "Programación", 100));
-	    tramosMartes.add(new CeldaHora("10:00 - 11:00", "Programación", 100));
-	    tramosMartes.add(new CeldaHora("11:00 - 12:00", "Descanso", 0));
-	    tramosMartes.add(new CeldaHora("12:00 - 13:00", "Bases de Datos", 50)); // Ejemplo con 50%
-	    tramosMartes.add(new CeldaHora("13:00 - 14:00", "Programación", 50));
-	    tramosMartes.add(new CeldaHora("16:00 - 17:00", "Matemáticas", 100));
-	    tramosMartes.add(new CeldaHora("17:00 - 18:00", "Matemáticas", 100));
-	    tramosMartes.add(new CeldaHora("18:00 - 19:00", "Cálculo", 100));
-	    tramosMartes.add(new CeldaHora("19:00 - 20:00", "Cálculo", 100));
-	    listaDias.add(new Dia("Martes", tramosMartes));
-
-	    // --- MIÉRCOLES (7h totales: Prog 3h, BD 2h, Telemática 2h) ---
-	    List<CeldaHora> tramosMiercoles = new ArrayList<>();
-	    tramosMiercoles.add(new CeldaHora("09:00 - 10:00", "Programación", 100));
-	    tramosMiercoles.add(new CeldaHora("10:00 - 11:00", "Programación", 100));
-	    tramosMiercoles.add(new CeldaHora("11:00 - 12:00", "Programación", 100));
-	    tramosMiercoles.add(new CeldaHora("12:00 - 13:00", "Bases de Datos", 100));
-	    tramosMiercoles.add(new CeldaHora("13:00 - 14:00", "Bases de Datos", 100));
-	    tramosMiercoles.add(new CeldaHora("16:00 - 17:00", "Telemática", 100));
-	    tramosMiercoles.add(new CeldaHora("17:00 - 18:00", "Telemática", 100));
-	    listaDias.add(new Dia("Miércoles", tramosMiercoles));
-
-	    // --- JUEVES (5h totales: Mates 2h, BD 2h, Cálculo 1h) ---
-	    List<CeldaHora> tramosJueves = new ArrayList<>();
-	    tramosJueves.add(new CeldaHora("09:00 - 10:00", "Matemáticas", 100));
-	    tramosJueves.add(new CeldaHora("10:00 - 11:00", "Matemáticas", 100));
-	    tramosJueves.add(new CeldaHora("11:00 - 12:00", "Cálculo", 100));
-	    tramosJueves.add(new CeldaHora("16:00 - 17:00", "Bases de Datos", 100));
-	    tramosJueves.add(new CeldaHora("17:00 - 18:00", "Bases de Datos", 100));
-	    listaDias.add(new Dia("Jueves", tramosJueves));
-
-	    // --- VIERNES (4h totales: Prog 2h, Telemática 2h) ---
-	    List<CeldaHora> tramosViernes = new ArrayList<>();
-	    tramosViernes.add(new CeldaHora("09:00 - 10:00", "Programación", 100));
-	    tramosViernes.add(new CeldaHora("10:00 - 11:00", "Programación", 100));
-	    tramosViernes.add(new CeldaHora("11:00 - 12:00", "Telemática", 100));
-	    tramosViernes.add(new CeldaHora("12:00 - 13:00", "Telemática", 100));
-	    listaDias.add(new Dia("Viernes", tramosViernes));
-
-	    // --- SÁBADO (4h totales: Mates 4h) ---
-	    List<CeldaHora> tramosSabado = new ArrayList<>();
-	    tramosSabado.add(new CeldaHora("10:00 - 11:00", "Matemáticas", 100));
-	    tramosSabado.add(new CeldaHora("11:00 - 12:00", "Matemáticas", 100));
-	    tramosSabado.add(new CeldaHora("12:00 - 13:00", "Matemáticas", 100));
-	    tramosSabado.add(new CeldaHora("13:00 - 14:00", "Matemáticas", 100));
-	    listaDias.add(new Dia("Sábado", tramosSabado));
-
-	    // --- DOMINGO (Descanso) ---
-	    List<CeldaHora> tramosDomingo = new ArrayList<>();
-	    tramosDomingo.add(new CeldaHora("08:00 - 23:59", "Descanso Total", 0));
-	    listaDias.add(new Dia("Domingo", tramosDomingo));
-
-		//Hasta aquí el uso de IA
-		
-	    
+		BD bd = new BD();
+		asignaturas = bd.cargarAsignaturasemana();
+		listaDias = bd.cargarDias();
 	    
 		
 		//Panel base

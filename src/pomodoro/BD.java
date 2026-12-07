@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Locale;
 
 import stats.Asignaturasemana;
+import stats.CeldaHora;
 import stats.Dia;
 
 public class BD {
@@ -130,6 +131,7 @@ public class BD {
 				asignaturalista.add(asignaturasem);
 			}
 			
+			rs.close();
 			
 			ResultSet rs2 = stmt2.executeQuery();
 			while(rs2.next()){
@@ -194,30 +196,38 @@ public class BD {
 	
 	public List<Dia> cargarDias(){
 		List<Dia> dialista = new ArrayList<>();
-		String [] diassemana = {"lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"};
-		String sql = "";
+		String [] diasemana = {"lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"};
+		String sql = "SELECT HORA, ASIGNATURA, SEG FROM TIEMPOESTUDIO WHERE DIA_SEMANA = ? ORDER BY HORA;";
 		
-		try {
-			
-			
-			
-			
-			
-			
-			
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+				PreparedStatement stmt = con.prepareStatement(sql)){
+			for(String dia : diasemana) {
+				List<CeldaHora> tramos = new ArrayList<>();
+				stmt.setString(1, dia);
+				ResultSet rs = stmt.executeQuery();
+				
+				while(rs.next()) {
+					CeldaHora tramo = new CeldaHora(rs.getString("HORA"), rs.getString("ASIGNATURA"), rs.getInt("SEG"));
+					tramo.calcularPorcentaje(rs.getInt("SEG"));
+					tramos.add(tramo);
+				}
+				rs.close();
+				
+				if(tramos.isEmpty()) {
+					CeldaHora tramo = new CeldaHora("---", "No estudiado", 0);
+					tramos.add(tramo);
+				}
+				
+				Dia diasem = new Dia(dia, tramos);
+				dialista.add(diasem);
+			}
 			
 		} catch (Exception ex) {
 			// TODO: handle exception
 			System.err.format("Error al cargar dias: %s", ex.getMessage());
 			ex.printStackTrace();
-		}
-		
-		
-		
-		
+		}	
 		return dialista;
 	}
-	
-	
-	
+
 }
