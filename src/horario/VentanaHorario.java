@@ -18,11 +18,21 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableCellRenderer;
 import ventanaPrincipal.Ventana;
 import java.awt.FlowLayout;
+import java.sql.SQLException;
+import javax.swing.JButton;
+import java.awt.CardLayout;
+import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+import javax.swing.JTextArea;
 
 public class VentanaHorario extends JFrame {
 	private static final long serialVersionUID = 6253219151150225472L;
 	private static DefaultTableModel modelo;
 	private JTable horario;
+	private BDHorario bd = new BDHorario();
+	private boolean vistaDiaria = false;
+	private JComboBox<String> diaVista = new JComboBox<>(new String[] {"Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"});
 	
 	// Constructor de la ventana
 	public VentanaHorario() {
@@ -38,7 +48,6 @@ public class VentanaHorario extends JFrame {
 					borrarTarea();
 				}
 			});
-		
 		
 		JPanel pTitulo = new JPanel(new BorderLayout());
 		pTitulo.setOpaque(false);
@@ -82,6 +91,29 @@ public class VentanaHorario extends JFrame {
 			
 			JPanel pBotones = new JPanel(new FlowLayout(FlowLayout.RIGHT));
 			pBotones.setOpaque(false);
+			
+			JButton cambiarVista = new JButton("Vista diaria");
+			diaVista.setVisible(false);
+
+			pBotones.add(diaVista);
+			JButton verMes = new JButton("Vista mensual");
+			pBotones.add(verMes);
+			pBotones.add(cambiarVista);
+
+			cambiarVista.addActionListener(e -> {
+			    vistaDiaria = !vistaDiaria;
+			    diaVista.setVisible(vistaDiaria);
+
+			    if (vistaDiaria) {
+			        cambiarVista.setText("Vista semanal");
+			    } else {
+			        cambiarVista.setText("Vista diaria");
+			    }
+
+			    mostrarVista();
+			});
+
+			diaVista.addActionListener(e -> mostrarVista());	
 			pBotones.add(papelera);
 			pBotones.add(mas);
 			pTitulo.add(pBotones, BorderLayout.EAST);
@@ -110,8 +142,6 @@ public class VentanaHorario extends JFrame {
 			horario.getTableHeader().setReorderingAllowed(false);
 
 		TableCellRenderer celdas = (table, value, isSelected, hasFocus, row, column) -> {
-			
-			
 			// antes así, pero no quedaba bien -> 
 			//JLabel resultado = new JLabel((value == null) ? "" : value.toString(), JLabel.CENTER);
 			
@@ -122,8 +152,6 @@ public class VentanaHorario extends JFrame {
 			JLabel resultado = new JLabel("<html><div style='width:" + ancho + "px; text-align:center'>"
 					+ texto + "</div></html>", JLabel.CENTER);
 			// Hasta aquí 
-			
-			
 				resultado.setOpaque(true);
 				resultado.setFont(new Font("Segoe UI Symbol", Font.PLAIN, 14));
 				resultado.setForeground(new Color(74, 73, 51));
@@ -146,10 +174,46 @@ public class VentanaHorario extends JFrame {
 		JScrollPane scroll = new JScrollPane(horario);
 			scroll.getViewport().setBackground(new Color(238, 237, 218));
 			scroll.setBorder(BorderFactory.createEmptyBorder());
-			pPrincipal.add(scroll, BorderLayout.CENTER);
+			CardLayout vistas = new CardLayout();
+			JPanel pVistas = new JPanel(vistas);
+			pVistas.add(scroll, "HORARIO");
+
+			JPanel pMes = new JPanel(new BorderLayout());
+			pMes.setOpaque(false);
+			pVistas.add(pMes, "MES");
+
+			pPrincipal.add(pVistas, BorderLayout.CENTER);
+
+			verMes.addActionListener(e -> {
+			    boolean mostrarMes = !pMes.isVisible();
+
+			    if (mostrarMes) {
+			        mostrarMes(pMes, YearMonth.now());
+			        vistas.show(pVistas, "MES");
+			        verMes.setText("Volver al horario");
+			    } else {
+			        vistas.show(pVistas, "HORARIO");
+			        verMes.setText("Vista mensual");
+			    }
+
+			    cambiarVista.setVisible(!mostrarMes);
+			    diaVista.setVisible(!mostrarMes && vistaDiaria);
+			    papelera.setVisible(!mostrarMes);
+			    mas.setVisible(!mostrarMes);
+			});
 		pPrincipal.setBorder(BorderFactory.createEmptyBorder(10, 20, 20, 20));
 		this.setSize(960, 600);
-		cargarDatosDemo();      // <- esto se borra más adelante, es solo para mostrar datos de ejemplo
+		
+		try {
+		    bd.crearBBDD();
+
+		    for (BDHorario.Tarea tarea : bd.leerTareas()) {
+		        ponerTarea(tarea.texto, tarea.dia, tarea.hora);
+		    }
+		} catch (SQLException ex) {
+		    mostrarError(ex);
+		}
+		
 		this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
 		this.setVisible(true);
 	}
@@ -164,7 +228,6 @@ public class VentanaHorario extends JFrame {
 		modelo.setValueAt(texto, fila, columna);
 	}
 
-	
 	// Hecho con IA. Ejemplos
 	private void cargarDatosDemo() {
 		// {tarea, columna del día, hora de inicio, hora de fin (esa hora NO se incluye)}
@@ -257,21 +320,22 @@ public class VentanaHorario extends JFrame {
 	}
 		
 	// hasta aquí era hecho con IA
-	
-	
-	
-	
-	// Ventana para añadir una tarea al horario
+
 	private void anadirTarea() {
 		JTextField txtTarea = new JTextField(15);
 		JComboBox<String> cbDia = new JComboBox<>(
 				new String[] {"Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"});
+		
+		if (vistaDiaria) {
+		    cbDia.setSelectedIndex(diaVista.getSelectedIndex());
+		    cbDia.setEnabled(false);
+		}
+		
+		
 		JComboBox<String> cbHora = new JComboBox<>();
 		for (int h = 0; h < 24; h++) {
 			cbHora.addItem(String.format("%02d:00", h));
 		}
-		
-		
 		JPanel pForm = new JPanel(new GridLayout(3, 2, 5, 5));
 			pForm.add(new JLabel("Tarea:"));
 			pForm.add(txtTarea);
@@ -282,36 +346,141 @@ public class VentanaHorario extends JFrame {
 		int opcion = JOptionPane.showConfirmDialog(this, pForm, "Nueva tarea",
 				JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
 		if (opcion == JOptionPane.OK_OPTION && !txtTarea.getText().trim().isEmpty()) {
-			int fila = cbHora.getSelectedIndex();
-			int columna = cbDia.getSelectedIndex() + 1;
-			String texto = txtTarea.getText().trim();
-			Object actual = modelo.getValueAt(fila, columna);
-			if (actual != null) {
-				texto = actual + " / " + texto;
-			}
-			
-			modelo.setValueAt(texto, fila, columna);
+		    int fila = cbHora.getSelectedIndex();
+		    int columna = cbDia.getSelectedIndex() + 1;
+		    String texto = txtTarea.getText().trim();
+
+		    try {
+		        bd.guardarTarea(texto, columna, fila);
+		        ponerTarea(texto, columna, fila);
+		    } catch (SQLException ex) {
+		        mostrarError(ex);
+		    }
 		}
 	}
 	
-	// Borrar una tarea del horario
 	private void borrarTarea() {
-		int fila = horario.getSelectedRow();
-		int columna = horario.getSelectedColumn();
-		if (fila < 0 || columna <= 0) {
-			JOptionPane.showMessageDialog(this, "Selecciona primero una celda con una tarea.");
-			return;
-		}
-		Object actual = modelo.getValueAt(fila, columna);
-		if (actual == null) {
-			JOptionPane.showMessageDialog(this, "Esa celda está vacía.");
-			return;
-		}
-		int opcion = JOptionPane.showConfirmDialog(this, "¿Borrar \"" + actual + "\"?",
-				"Borrar tarea", JOptionPane.YES_NO_OPTION);
-		if (opcion == JOptionPane.YES_OPTION) {
-			modelo.setValueAt(null, fila, columna);
-		}
-	}	
+	    int fila = horario.getSelectedRow();
+	    int columna = horario.getSelectedColumn();
+	    if (fila < 0 || columna <= 0) {
+	        JOptionPane.showMessageDialog(this, "Selecciona primero una celda con una tarea.");
+	        return;
+	    }
+
+	    columna = horario.convertColumnIndexToModel(columna);
+	    Object actual = modelo.getValueAt(fila, columna);
+	    if (actual == null) {
+	        JOptionPane.showMessageDialog(this, "Esa celda está vacía.");
+	        return;
+	    }
+	    int opcion = JOptionPane.showConfirmDialog(this, "¿Borrar \"" + actual + "\"?",
+	            "Borrar tarea", JOptionPane.YES_NO_OPTION);
+	    if (opcion == JOptionPane.YES_OPTION) {
+	        try {
+	            bd.borrarTareas(columna, fila);
+	            modelo.setValueAt(null, fila, columna);
+	        } catch (SQLException ex) {
+	            mostrarError(ex);
+	        }
+	    }
+	}
 	
+	private void mostrarVista() {
+	    horario.clearSelection();
+	    horario.createDefaultColumnsFromModel();
+	    if (vistaDiaria) {
+	        int dia = diaVista.getSelectedIndex() + 1;
+	        for (int i = 7; i >= 1; i--) {
+	            if (i != dia) {
+	                horario.removeColumn(horario.getColumnModel().getColumn(i));
+	            }
+	        }
+	    }
+	    horario.getColumnModel().getColumn(0).setMaxWidth(70);
+	}
+	
+	private void mostrarError(SQLException ex) {
+	    JOptionPane.showMessageDialog(this, ex.getMessage(),
+	            "Error en la base de datos del horario", JOptionPane.ERROR_MESSAGE);
+	}
+	
+	
+	
+	private void mostrarMes(JPanel pMes, YearMonth mes) {
+	    pMes.removeAll();
+
+	    // Barra con el mes y las flechas
+	    JPanel pNavegacion = new JPanel(new FlowLayout(FlowLayout.CENTER));
+	    pNavegacion.setOpaque(false);
+
+	    JButton anterior = new JButton("‹");
+	    JButton siguiente = new JButton("›");
+
+	    DateTimeFormatter formato = DateTimeFormatter.ofPattern(
+	            "MMMM yyyy", Locale.forLanguageTag("es-ES"));
+	    JLabel tituloMes = new JLabel(mes.format(formato));
+	    tituloMes.setFont(new Font("Arial", Font.BOLD, 18));
+
+	    pNavegacion.add(anterior);
+	    pNavegacion.add(tituloMes);
+	    pNavegacion.add(siguiente);
+	    pMes.add(pNavegacion, BorderLayout.NORTH);
+
+	    anterior.addActionListener(e -> mostrarMes(pMes, mes.minusMonths(1)));
+	    siguiente.addActionListener(e -> mostrarMes(pMes, mes.plusMonths(1)));
+
+	    // La primera columna es lunes
+	    String[] dias = {"Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"};
+	    int inicio = mes.atDay(1).getDayOfWeek().getValue() - 1;
+	    int semanas = (inicio + mes.lengthOfMonth() + 6) / 7;
+
+	    DefaultTableModel modeloMes = new DefaultTableModel(dias, semanas) {
+	        @Override
+	        public boolean isCellEditable(int fila, int columna) {
+	            return false;
+	        }
+	    };
+
+	    for (int dia = 1; dia <= mes.lengthOfMonth(); dia++) {
+	        int posicion = inicio + dia - 1;
+	        int fila = posicion / 7;
+	        int columna = posicion % 7;
+	        String textoDia = String.valueOf(dia);
+
+	        // En el horario semanal, la columna 0 es la hora.
+	        for (int hora = 0; hora < 24; hora++) {
+	            Object tarea = modelo.getValueAt(hora, columna + 1);
+
+	            if (tarea != null) {
+	                textoDia += "\n" + modelo.getValueAt(hora, 0) + " " + tarea;
+	            }
+	        }
+
+	        modeloMes.setValueAt(textoDia, fila, columna);
+	    }
+
+	    JTable calendario = new JTable(modeloMes);
+	    calendario.setRowHeight(100);
+	    calendario.getTableHeader().setReorderingAllowed(false);
+	    calendario.getTableHeader().setBackground(new Color(152, 151, 105));
+	    calendario.getTableHeader().setForeground(Color.WHITE);
+	    calendario.setDefaultRenderer(Object.class,
+	            (tabla, valor, seleccionada, foco, fila, columna) -> {
+	                JTextArea celda = new JTextArea(valor == null ? "" : valor.toString());
+	                celda.setLineWrap(true);
+	                celda.setWrapStyleWord(true);
+	                celda.setFont(new Font("Arial", Font.PLAIN, 13));
+	                celda.setForeground(new Color(74, 73, 51));
+	                celda.setBackground(new Color(238, 237, 218));
+	                celda.setBorder(BorderFactory.createEmptyBorder(5, 6, 5, 6));
+	                if (valor != null && valor.toString().contains("\n")) {
+	                    celda.setBackground(new Color(245, 215, 220));
+	                    celda.setToolTipText(valor.toString().replace("\n", " | "));
+	                }
+	                return celda;
+	            });
+	    pMes.add(new JScrollPane(calendario), BorderLayout.CENTER);
+	    pMes.revalidate();
+	    pMes.repaint();
+	}
 }

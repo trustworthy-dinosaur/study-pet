@@ -24,6 +24,7 @@ import javax.swing.table.DefaultTableModel;
 import notas.BDNotas.Entrada;
 import ventanaPrincipal.Ventana;
 
+
 public class VentanaNotas extends JFrame {
 	private static final long serialVersionUID = 1L;
 	private BDNotas bd = new BDNotas();
