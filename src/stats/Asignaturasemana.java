@@ -17,13 +17,18 @@ public class Asignaturasemana {
 		this.porcentaje = porcentaje;
 	}
 	
+	
+	//Función recursiva
+	
 	public void calcularHoraToal() {
-		int suma = 0;
-		for (int i = 0; i < horas.length; i++) {
-			suma = suma + horas[i];
+		this.horatotal = sumarhorasRecursividad(0);
+	}
+	
+	private int sumarhorasRecursividad(int indice) {
+		if(indice >= horas.length) {
+			return 0;
 		}
-		
-		this.horatotal = suma;
+		return horas[indice] + sumarhorasRecursividad(indice+1);
 	}
 	
 	public void porcentajetotal(int sumatotalhorasasignatura) {
