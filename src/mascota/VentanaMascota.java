@@ -4,12 +4,16 @@ import java.awt.*;
 import java.awt.event.*;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.List;
+
 import javax.swing.*;
 import javax.swing.event.CellEditorListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.TableCellEditor;
 import javax.swing.table.TableCellRenderer;
+
+import es.deusto.recursividad.combinaciones.Item;
 import ventanaPrincipal.JPanelRound;
 import ventanaPrincipal.Ventana;
 
@@ -246,7 +250,9 @@ public class VentanaMascota extends JFrame {
 
 	protected void sugerenciaGasto() {
 		JPanel recursivo = new JPanel();
-		ArrayList<Item> itemes = sugerenciaItems(token);
+		ArrayList<Item> itemes = new ArrayList<Item>();
+		List<List<mascota.Item>> resultado = new List<List<Item>>();
+		sugerenciaItems(resultado, items, 10, new ArrayList<Item>());
 		for (Item i : itemes) {
 			recursivo.add(new JLabel(i.toString()));
 		}
@@ -266,9 +272,20 @@ public class VentanaMascota extends JFrame {
 		return nombreM+" quiere cambiar de dueños";
 	}
 	
-	private ArrayList<Item> sugerenciaItems(int token2) {
-		// TODO Auto-generated method stub
-		return new ArrayList<Item>();
+	private void sugerenciaItems(List<List<Item>> result, ArrayList<Item> items, int tokens, List<Item> posibilidad) {
+		if (tokens<0) {
+			return;
+		}
+		if (tokens == 0) {
+			result.add(new ArrayList<Item>(posibilidad));
+			return;
+		} else {
+			for (Item i : items) {
+				posibilidad.add(i);
+				sugerenciaItems(result, items, tokens- i.getPrecio(), posibilidad);
+				posibilidad.removeLast();
+			}
+		}
 	}
 
 	private class Saltitos extends Thread {   
