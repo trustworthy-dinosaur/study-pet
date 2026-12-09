@@ -6,8 +6,11 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -15,6 +18,9 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.Timer;
+import javax.swing.border.Border;
+
+import ventanaPrincipal.Ventana;
 
 public class Ventanapomo extends JFrame{
 	
@@ -35,7 +41,11 @@ public class Ventanapomo extends JFrame{
 		this.getContentPane().add(pCentral);
 	
 		
+		
+		
 		// Sur
+		
+		
 		
 		JPanel sur = new JPanel(new FlowLayout(FlowLayout.CENTER, 25,15));
 		sur.setBackground(new Color(241, 230, 224));
@@ -62,7 +72,7 @@ public class Ventanapomo extends JFrame{
 		JComboBox<String> asignaturas = new JComboBox<>();
 		asignaturas.setPreferredSize(new Dimension(0,40));
 		asignaturas.setFont(new Font("Bell MT", Font.PLAIN, 30));
-		
+	
 	
 		String pordefecto = "Elige o añade asignaturas";
 		asignaturas.addItem(pordefecto);
@@ -93,7 +103,25 @@ public class Ventanapomo extends JFrame{
 			
 		});
 		
-		pCentral.add(asignaturas, BorderLayout.NORTH);
+		JPanel bordernorte = new JPanel(new BorderLayout());
+		bordernorte.add(asignaturas, BorderLayout.CENTER);		
+		
+		JLabel back = new JLabel("🔙   ");
+		back.setBackground(new Color(115,72,78));
+		back.setOpaque(true);
+		back.setForeground(new Color(241, 230, 224));
+		back.setFont(new Font("Segoe UI Symbol", Font.PLAIN, 30));
+		back.addMouseListener(new MouseAdapter() {
+		    @Override
+		    public void mouseClicked(MouseEvent e) {
+		        Ventana.ventana.setVisible(true);
+		        dispose();
+		    }
+		});
+		
+		bordernorte.add(back, BorderLayout.WEST);
+		
+		pCentral.add(bordernorte, BorderLayout.NORTH);
 		
 		
 		
