@@ -5,15 +5,12 @@ import java.awt.event.*;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.List;
-
 import javax.swing.*;
 import javax.swing.event.CellEditorListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.TableCellEditor;
 import javax.swing.table.TableCellRenderer;
-
-import es.deusto.recursividad.combinaciones.Item;
 import ventanaPrincipal.JPanelRound;
 import ventanaPrincipal.Ventana;
 
@@ -251,8 +248,8 @@ public class VentanaMascota extends JFrame {
 	protected void sugerenciaGasto() {
 		JPanel recursivo = new JPanel();
 		ArrayList<Item> itemes = new ArrayList<Item>();
-		List<List<mascota.Item>> resultado = new List<List<Item>>();
-		sugerenciaItems(resultado, items, 10, new ArrayList<Item>());
+//		List<List<mascota.Item>> resultado = new List<List<Item>>();
+//		sugerenciaItems(resultado, items, 10, new ArrayList<Item>());
 		for (Item i : itemes) {
 			recursivo.add(new JLabel(i.toString()));
 		}
