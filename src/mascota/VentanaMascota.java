@@ -133,7 +133,8 @@ public class VentanaMascota extends JFrame {
 				
 				@Override
 				public void actionPerformed(ActionEvent e) {
-					sugerenciaGasto();
+					Recursividad rec = new Recursividad();
+					rec.start();
 				}
 			});
 			
@@ -246,15 +247,25 @@ public class VentanaMascota extends JFrame {
 	}
 
 	protected void sugerenciaGasto() {
-		JPanel recursivo = new JPanel();
-		ArrayList<Item> itemes = new ArrayList<Item>();
-//		List<List<mascota.Item>> resultado = new List<List<Item>>();
-//		sugerenciaItems(resultado, items, 10, new ArrayList<Item>());
+		JPanel recursivo = new JPanel(new GridLayout(0,1));
+		List<List<Item>> resultado = new ArrayList<List<Item>>();
+		sugerenciaItems(resultado, items, 10, new ArrayList<Item>());
+		Random random = new Random();
+		List<Item> itemes = resultado.get(random.nextInt(resultado.size()));
 		for (Item i : itemes) {
-			recursivo.add(new JLabel(i.toString()));
+			recursivo.add(new JLabel(i.getNombre() + " : " + i.getPrecio() + " (" + i.getBeneficio()+")"));
 		}
-		int result = JOptionPane.showConfirmDialog(this, recursivo, "Nueva tarea",
+		int result = JOptionPane.showConfirmDialog(this, recursivo, "¿Quieres comprar esto?",
 				JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+
+		if (result == 0) {
+			for (Item i : itemes) {
+				i.setAlmacen(i.getAlmacen() + 1);
+			    gestorBDM.actualizarItem(i);
+			}
+		    mercadillo.repaint();
+		}
+
 	}
 
 	protected String getFrase() {
@@ -284,7 +295,15 @@ public class VentanaMascota extends JFrame {
 			}
 		}
 	}
-
+	
+	private class Recursividad extends Thread {   
+		
+		public void run() {
+			sugerenciaGasto();
+        }
+   
+	}
+	
 	private class Saltitos extends Thread {   
 		
 		public void run() {
