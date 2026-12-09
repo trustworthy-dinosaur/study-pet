@@ -36,7 +36,7 @@ public class MercadoModelo extends AbstractTableModel{
 	
 	@Override
 	public boolean isCellEditable(int row, int column) {
-		return column==4;
+		return column==5 || column ==4;
 	}
 	
 	@Override
@@ -50,7 +50,7 @@ public class MercadoModelo extends AbstractTableModel{
 			return it.getPrecio();
 		} else if (column==3) {
 			return it.getAlmacen();
-		} else if (column == 4) {
+		} else if (column == 4 || column == 5) {
 			return it;
 		}
 		return "no existe";

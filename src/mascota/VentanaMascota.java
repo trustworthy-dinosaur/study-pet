@@ -6,11 +6,11 @@ import java.time.LocalDate;
 import java.util.*;
 import java.util.List;
 import javax.swing.*;
-import javax.swing.event.CellEditorListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
-import javax.swing.table.TableCellEditor;
 import javax.swing.table.TableCellRenderer;
+
+import mascota.Item.Beneficio;
 import ventanaPrincipal.JPanelRound;
 import ventanaPrincipal.Ventana;
 
@@ -133,8 +133,18 @@ public class VentanaMascota extends JFrame {
 				
 				@Override
 				public void actionPerformed(ActionEvent e) {
-					Recursividad rec = new Recursividad();
-					rec.start();
+					JPanel condiciones = new JPanel();
+					JCheckBox repetible = new JCheckBox("Repetir Objetos");
+					condiciones.add(repetible);
+					JList<Beneficio> lista = new JList<Beneficio>(Beneficio.values());
+					lista.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+					condiciones.add(lista);
+					int result = JOptionPane.showConfirmDialog(mercadillo, condiciones, "¿Quieres comprar esto?",
+							JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+					if (result == 0) {
+						Recursividad rec = new Recursividad(repetible.isSelected(), lista.getSelectedValuesList());
+						rec.start();
+					}
 				}
 			});
 			
@@ -246,10 +256,15 @@ public class VentanaMascota extends JFrame {
 		this.setVisible(true);
 	}
 
-	protected void sugerenciaGasto() {
+	protected void sugerenciaGasto(boolean rep, List<Beneficio> bens) {
 		JPanel recursivo = new JPanel(new GridLayout(0,1));
 		List<List<Item>> resultado = new ArrayList<List<Item>>();
-		sugerenciaItems(resultado, items, 10, new ArrayList<Item>());
+		if (rep) {
+		sugerenciaItems(resultado, items, 10, new ArrayList<Item>(), bens);
+		}
+		else {
+			sugerenciaItemsSinRep(resultado, items, 10, new ArrayList<Item>(), bens);
+		}
 		Random random = new Random();
 		List<Item> itemes = resultado.get(random.nextInt(resultado.size()));
 		for (Item i : itemes) {
@@ -280,7 +295,8 @@ public class VentanaMascota extends JFrame {
 		return nombreM+" quiere cambiar de dueños";
 	}
 	
-	private void sugerenciaItems(List<List<Item>> result, ArrayList<Item> items, int tokens, List<Item> posibilidad) {
+	
+	private void sugerenciaItemsSinRep(List<List<Item>> result, ArrayList<Item> items, int tokens, List<Item> posibilidad, List<Beneficio> beneficios) {
 		if (tokens<0) {
 			return;
 		}
@@ -289,21 +305,50 @@ public class VentanaMascota extends JFrame {
 			return;
 		} else {
 			for (Item i : items) {
-				posibilidad.add(i);
-				sugerenciaItems(result, items, tokens- i.getPrecio(), posibilidad);
-				posibilidad.removeLast();
+				if ((!posibilidad.contains(i)) && beneficios.contains(i.getBeneficio())) {
+					posibilidad.add(i);
+					 sugerenciaItemsSinRep(result, items, tokens- i.getPrecio(), posibilidad, beneficios);
+					posibilidad.removeLast();
+				}
 			}
 		}
 	}
 	
-	private class Recursividad extends Thread {   
-		
-		public void run() {
-			sugerenciaGasto();
-        }
-   
+	private void sugerenciaItems(List<List<Item>> result, ArrayList<Item> items, int tokens, List<Item> posibilidad, List<Beneficio> beneficios) {
+		if (tokens<0) {
+			return;
+		}
+		if (tokens == 0) {
+			result.add(new ArrayList<Item>(posibilidad));
+			return;
+		} else {
+			for (Item i : items) {
+				if (beneficios.contains(i.getBeneficio())) {
+				posibilidad.add(i);
+				sugerenciaItems(result, items, tokens- i.getPrecio(), posibilidad, beneficios);
+				posibilidad.removeLast();
+				}
+			}
+		}
 	}
 	
+	private class Recursividad extends Thread {
+		boolean reps;
+		List<Beneficio> bens;
+		public Recursividad(boolean reps, List<Beneficio> bens) {
+			this.reps = reps;
+			this.bens = bens;
+		}
+
+		public void run() {
+
+				sugerenciaGasto(reps, bens);
+			
+				
+			}
+        }
+  
+
 	private class Saltitos extends Thread {   
 		
 		public void run() {
@@ -363,7 +408,6 @@ public class VentanaMascota extends JFrame {
 		mercadillo.getColumnModel().getColumn(3).setMaxWidth(100);
 		mercadillo.getColumnModel().getColumn(4).setPreferredWidth(100);
 		mercadillo.getColumnModel().getColumn(4).setMaxWidth(100);
-		//TODO: Hacer que el boton funcione
 		TableCellRenderer tcr = new TableCellRenderer() {
 			
 			@Override
@@ -375,6 +419,9 @@ public class VentanaMascota extends JFrame {
 
 				if (column==4) {
 					result.setText("+");
+				}
+				if (column == 5) {
+					result.setText("Usar");
 				}
 				
 				if (isSelected) {
@@ -388,6 +435,7 @@ public class VentanaMascota extends JFrame {
 		};
 		mercadillo.setDefaultRenderer(Object.class, tcr);
 		mercadillo.getColumnModel().getColumn(4).setCellEditor(new BotonEditor());
+		mercadillo.getColumnModel().getColumn(5).setCellEditor(new UsarEditor());
 
 
 	}
